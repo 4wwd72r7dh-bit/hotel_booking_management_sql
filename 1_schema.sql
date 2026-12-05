@@ -6,7 +6,7 @@
 --   3. rooms          - the physical rooms of the hotel
 --   4. bookings       - one reservation made by one guest for a date range
 --   5. booking_rooms  - junction table: which rooms belong to which booking
---   6. payments       - money received (or refunded) for a booking
+--   6. payments       - money received  for a booking
 -- =====================================================================
 
 DROP DATABASE IF EXISTS hotel_reservation_db;
@@ -82,7 +82,7 @@ CREATE TABLE bookings (
 
 -- ---------------------------------------------------------------------
 -- 5. BOOKING_ROOMS  (many-to-many between bookings and rooms)
---    rate_per_night is a SNAPSHOT of the price when the booking was made,
+--    rate_per_night is the price when the booking was made,
 --    so later price changes in room_types never alter past bookings.
 -- ---------------------------------------------------------------------
 CREATE TABLE booking_rooms (
@@ -102,7 +102,7 @@ CREATE TABLE booking_rooms (
 -- ---------------------------------------------------------------------
 -- 6. PAYMENTS
 --    A booking can have several payments (deposit + balance, retries,
---    refunds), so this is a one-to-many relationship.
+--    refunds)  so this is a one-to-many relationship.
 -- ---------------------------------------------------------------------
 CREATE TABLE payments (
     payment_id      INT AUTO_INCREMENT PRIMARY KEY,
@@ -121,9 +121,7 @@ CREATE TABLE payments (
         ON UPDATE CASCADE ON DELETE RESTRICT
 );
 
--- ---------------------------------------------------------------------
--- INDEXES (foreign-key columns are indexed automatically by InnoDB)
--- ---------------------------------------------------------------------
+
 CREATE INDEX idx_bookings_dates  ON bookings (check_in_date, check_out_date);
 CREATE INDEX idx_bookings_status ON bookings (status);
 CREATE INDEX idx_payments_date   ON payments (payment_date);
